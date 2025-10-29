@@ -1,4 +1,4 @@
-<h1 align="center">Nebula Runner 🌌</h1>
+<h1 align="center">Nebula Runner 🌌 Game 🎮</h1>
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
