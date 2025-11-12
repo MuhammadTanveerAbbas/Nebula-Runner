@@ -8,7 +8,7 @@
 
 ---
 
-An **Endless runner game** featuring advanced physics, power ups, combo system, and particle effects 🚀
+An **Endless runner game** featuring advanced physics, power ups, combo system, and particle effects
 Built with **Next.js 15**, **TypeScript**, **Canvas API**, and **Web Audio API** with professional architecture and 60fps performance.
 
 ---
@@ -17,39 +17,31 @@ Built with **Next.js 15**, **TypeScript**, **Canvas API**, and **Web Audio API**
 
 ### 🎮 Gameplay
 
-- **Endless Runner** with procedurally generated obstacles
-- **Combo System** - Chain dodges for up to 5x score multiplier
-- **3 Power Ups** - Shield, Slow Motion, Invincibility
-- **Score Boosters** - Collect for +25 points (affected by combo)
-- **Progressive Difficulty** - Dynamic spawn rates and speeds
-- **High Score System** - Persistent localStorage tracking
+- **Endless Runner** : with procedurally generated obstacles
+- **Combo System** : Chain dodges for up to 5x score multiplier
+- **3 Power Ups** : Shield, Slow Motion, Invincibility
+- **Score Boosters** : Collect for +25 points (affected by combo)
+- **Progressive Difficulty** : Dynamic spawn rates and speeds
+- **High Score System** : Persistent localStorage tracking
 
 ### 🪐 Obstacles
 
-- **Asteroids** - Procedurally generated rock shapes
-- **Debris** - Fast-moving square obstacles
-- **Black Holes** - Gravity physics that pull your ship
+- **Asteroids** : Procedurally generated rock shapes
+- **Debris** : Fast moving square obstacles
+- **Black Holes** : Gravity physics that pull your ship
 
 ### 🎨 Visual Effects
 
-- **Particle System** - 30+ particles on collision/collection
-- **Warp Speed Stars** - Accelerate based on score
-- **Dynamic Animations** - Pulsing, rotating, glowing effects
-- **Power-Up UI** - Real-time progress bars
+- **Particle System** : 30+ particles on collision/collection
+- **Warp Speed Stars** : Accelerate based on score
+- **Dynamic Animations** : Pulsing, rotating, glowing effects
+- **Power Up UI** : Real time progress bars
 
 ### 🔊 Audio
 
-- **Web Audio API** - Procedural sound generation
-- **4 Sound Effects** - Collect, collision, power up, combo
-- **Volume Controls** - Separate music and SFX
-
-### 🏗️ Architecture
-
-- **Enterprise-Level Code** - Modular, scalable, maintainable
-- **TypeScript Strict Mode** - Full type safety
-- **Custom Hooks** - Reusable game engine logic
-- **Performance Optimized** - 60fps with ref based state
-- **Configuration-Driven** - All constants eternalized
+- **Web Audio API** : Procedural sound generation
+- **4 Sound Effects** : Collect, collision, power up, combo
+- **Volume Controls** : Separate music and SFX
 
 ---
 
@@ -161,5 +153,21 @@ MIT License
 ---
 
 <div align="center">
-  Made with ❤️ by <a href="https://github.com/muhammadtanveerabbas"><b>Muhammad Tanveer Abbas</b></a>
+
+# 👨‍💻 Muhammad Tanveer Abbas
+
+**SaaS MVP Developer** • **AI Integration Expert** • **Full Stack Developer**
+
+⚡ Specialized in Building Production Ready SaaS MVPs for founders in Weeks
+
+**Next.js • TypeScript • Firebase • AI • Tailwind CSS**
+
+💼 **[View Portfolio](https://muhammadtanveerabbas.vercel.app/)**
+
+---
+
+⭐ **Star this repo** if you find it inspiring!
+
+Built with ❤️ to showcase professional SaaS MVP development.
+
 </div>
