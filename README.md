@@ -49,7 +49,7 @@ Built with **Next.js 15**, **TypeScript**, **Canvas API**, and **Web Audio API**
 
 ```bash
 # Clone the repository
-git clone https://github.com/MuhammadTanveerAbbas/nebula-runner.git
+git clone https://github.com/muhammadtanveerabbas/nebula-runner.git
 cd nebula-runner
 
 # Install dependencies
