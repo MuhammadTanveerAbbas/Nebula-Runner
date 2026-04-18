@@ -1,4 +1,7 @@
-// Performance monitoring utility for development
+/**
+ * Frame rate monitor for development diagnostics.
+ * Not used in production rendering import only when profiling.
+ */
 
 class PerformanceMonitor {
   private frameCount = 0;
@@ -8,7 +11,6 @@ class PerformanceMonitor {
 
   update(timestamp: number) {
     this.frameCount++;
-    
     if (timestamp - this.lastTime >= 1000) {
       this.fps = this.frameCount;
       this.frameCount = 0;
@@ -31,8 +33,10 @@ class PerformanceMonitor {
   }
 
   logStats() {
-    if (process.env.NODE_ENV === 'development') {
-      console.log(`FPS: ${this.fps} | Frame Time: ${this.frameTime.toFixed(2)}ms`);
+    if (process.env.NODE_ENV === "development") {
+      console.log(
+        `FPS: ${this.fps} | Frame Time: ${this.frameTime.toFixed(2)}ms`,
+      );
     }
   }
 }

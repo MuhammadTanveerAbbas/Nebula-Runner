@@ -1,19 +1,25 @@
 "use client";
 
-import { Github } from "lucide-react";
+import { Settings as SettingsIcon } from "lucide-react";
 
 interface NavbarProps {
   onHome?: () => void;
+  onOpenSettings?: () => void;
 }
 
-export default function Navbar({ onHome }: NavbarProps) {
+export default function Navbar({ onHome, onOpenSettings }: NavbarProps) {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-md border-b border-border">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
+          {/* Logo */}
           <button
             onClick={onHome}
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer"
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer flex-shrink-0"
           >
             <svg
               width="32"
@@ -46,17 +52,36 @@ export default function Navbar({ onHome }: NavbarProps) {
             </span>
           </button>
 
-          <a
-            href="https://github.com/MuhammadTanveerAbbas/nebula-runner"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-accent transition-colors"
+          {/* Center Nav Links */}
+          <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            <button
+              onClick={() => scrollTo("features")}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Features
+            </button>
+            <button
+              onClick={() => scrollTo("how-to-play")}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              How to Play
+            </button>
+            <button
+              onClick={() => scrollTo("tech-stack")}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Tech Stack
+            </button>
+          </div>
+
+          {/* Settings Button */}
+          <button
+            onClick={onOpenSettings}
+            className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-background/60 hover:bg-background/90 hover:border-accent/50 transition-all text-muted-foreground hover:text-foreground"
+            aria-label="Settings"
           >
-            <Github className="h-5 w-5 flex-shrink-0" />
-            <span className="hidden sm:inline text-sm font-medium whitespace-nowrap">
-              GitHub
-            </span>
-          </a>
+            <SettingsIcon className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </nav>

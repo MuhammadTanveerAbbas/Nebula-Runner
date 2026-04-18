@@ -2,8 +2,8 @@ import { Mouse, Gamepad2, Star, Trophy } from "lucide-react";
 
 export default function HowToPlay() {
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-16">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">
+    <section id="how-to-play" className="w-full max-w-6xl mx-auto px-4 py-10">
+      <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8">
         How to Play
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

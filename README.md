@@ -1,62 +1,105 @@
-<h1 align="center">Nebula Runner 🌌 Game 🎮</h1>
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Canvas_API-FF6B6B?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/Web_Audio-4285F4?style=for-the-badge&logo=google&logoColor=white" />
-</p>
+<div align="center">
+
+  <img src="public/favicon.svg" alt="Nebula Runner Logo" width="80" height="80" />
+
+  # Nebula Runner
+
+  **A browser-based endless space runner dodge asteroids, collect orbs, and survive the void**
+
+  [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://nebula-runner.vercel.app)
+  [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+  [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org)
+  [![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+
+</div>
 
 ---
 
-An **Endless runner game** featuring advanced physics, power ups, combo system, and particle effects
-Built with **Next.js 15**, **TypeScript**, **Canvas API**, and **Web Audio API** with professional architecture and 60fps performance.
+<div align="center">
+  <img src="public/Nebula Runner.png" alt="Nebula Runner" width="100%" />
+</div>
+
+---
+
+## Overview
+
+Nebula Runner is a fully browser-based endless space runner built with Next.js 15 and the HTML5 Canvas API no backend, no sign-up, no configuration required. It runs entirely offline with all game state persisted to localStorage. Unlike Flash-era games or heavy Unity WebGL exports, it loads instantly and plays at 60fps on any modern browser, including mobile.
 
 ---
 
 ## ✨ Features
 
-### 🎮 Gameplay
-
-- **Endless Runner** : with procedurally generated obstacles
-- **Combo System** : Chain dodges for up to 5x score multiplier
-- **3 Power Ups** : Shield, Slow Motion, Invincibility
-- **Score Boosters** : Collect for +25 points (affected by combo)
-- **Progressive Difficulty** : Dynamic spawn rates and speeds
-- **High Score System** : Persistent localStorage tracking
-
-### 🪐 Obstacles
-
-- **Asteroids** : Procedurally generated rock shapes
-- **Debris** : Fast moving square obstacles
-- **Black Holes** : Gravity physics that pull your ship
-
-### 🎨 Visual Effects
-
-- **Particle System** : 30+ particles on collision/collection
-- **Warp Speed Stars** : Accelerate based on score
-- **Dynamic Animations** : Pulsing, rotating, glowing effects
-- **Power Up UI** : Real time progress bars
-
-### 🔊 Audio
-
-- **Web Audio API** : Procedural sound generation
-- **4 Sound Effects** : Collect, collision, power up, combo
-- **Volume Controls** : Separate music and SFX
+- 🚀 **Physics-based ship movement** smooth velocity and tilt with mouse, touch, and D-pad controls
+- 🎯 **4 escalating difficulty tiers** EASY → MEDIUM → HARD → INSANE, each unlocking new obstacle types
+- 💥 **Combo multiplier system** chain orb collections for up to 5× score multiplier
+- 🛡️ **Power-ups** Shield, Slow Motion, and Invincibility with expiry warnings
+- ☄️ **Asteroid split mechanic** near-misses at MEDIUM+ have a 25% chance to fracture asteroids
+- 🌀 **Black holes** accretion disk visuals and gravitational lensing effects
+- ⚡ **Laser beam obstacles** 1.5s warning phase followed by a 2s active kill zone (HARD+)
+- 🏎️ **Speed zones** entering one doubles ship speed for 3 seconds (INSANE)
+- 🌟 **3-layer parallax star field** warp-speed motion blur kicks in above score 200
+- 🎵 **Procedural audio** 13 distinct sounds synthesized via Web Audio API, zero audio files
+- 🏆 **Achievement system** unlockable achievements persisted to localStorage
+- 📱 **Mobile D-pad** 60fps continuous movement with diagonal support via held directions
+- 💫 **Particle effects** collision burst, orb collection spiral, thruster exhaust
+- 📳 **Screen shake** on collision with linear decay
 
 ---
 
-## 🛠️ Getting Started
+## 🛠 Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| Framework | Next.js 15 (App Router + Turbopack) |
+| UI | React 18 + TypeScript 5 |
+| Styling | Tailwind CSS v3 + shadcn/ui |
+| Game Rendering | HTML5 Canvas API |
+| Audio | Web Audio API (procedural synthesis) |
+| Persistence | localStorage |
+| Deployment | Vercel |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+
+- pnpm (`npm install -g pnpm`)
+
+### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/muhammadtanveerabbas/nebula-runner.git
+# 1. Clone the repo
+git clone https://github.com/MuhammadTanveerAbbas/nebula-runner.git
 cd nebula-runner
 
-# Install dependencies
-npm install
+# 2. Install dependencies
+pnpm install
 
-# Run development server
-npm run dev
+# 3. Run the development server
+pnpm dev
+
+# 4. Open in browser
+# http://localhost:3000
+```
+
+---
+
+## 🔐 Environment Variables
+
+No environment variables are required. The game runs fully offline with zero configuration.
+
+If you want to add optional deployment or analytics integrations, create a `.env.local` file:
+
+```env
+# Deployment (optional)
+NEXT_PUBLIC_APP_URL=https://your-domain.com
+
+# Analytics (optional)
+NEXT_PUBLIC_ANALYTICS_ID=your-analytics-id
 ```
 
 ---
@@ -64,110 +107,104 @@ npm run dev
 ## 📁 Project Structure
 
 ```
-src/
-├── lib/game/          # Game engine core
-│   ├── constants.ts   # Configuration
-│   ├── types.ts       # TypeScript types
-│   ├── audio.ts       # Audio manager
-│   ├── storage.ts     # LocalStorage
-│   └── utils.ts       # Utilities
-├── hooks/
-│   └── useGameEngine.ts  # Game state hook
-├── components/
-│   ├── GameCanvas.tsx    # Main game
-│   ├── Hero.tsx          # Landing page
-│   ├── CTA.tsx           # Buttons
-│   └── Stats.tsx         # Statistics
-└── app/
-    ├── page.tsx          # Main page
-    └── layout.tsx        # Root layout
+nebula-runner/
+├── public/              # Static assets (favicon, robots.txt)
+├── src/
+│   ├── app/             # Next.js App Router (layout, page, sitemap)
+│   ├── components/      # UI + game components (GameCanvas, MobileControls, etc.)
+│   │   └── ui/          # shadcn/ui primitives
+│   ├── hooks/           # Custom React hooks (useGameEngine, use-mobile)
+│   └── lib/
+│       └── game/        # Core game engine (audio, constants, types, utils)
+├── .env.example
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🎯 Game Controls
+## 📦 Available Scripts
 
-- **Desktop**: Move mouse to control ship
-- **Mobile**: Touch and drag to control ship
-- **Objective**: Dodge obstacles, collect power ups, maximize combo
-
----
-
-## 🏆 Scoring System
-
-- **Dodge Obstacle**: +1 point × combo multiplier
-- **Collect Booster**: +25 points × combo multiplier
-- **Combo Multiplier**: +0.5x per dodge (max 5x)
-- **Combo Timeout**: 3 seconds without dodging
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start development server with Turbopack |
+| `pnpm build` | Build for production |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm typecheck` | TypeScript type check |
 
 ---
 
-## 🔧 Configuration
+## 🎮 Game Controls
 
-All game parameters are in `src/lib/game/constants.ts`:
-
-- Spawn rates
-- Speeds
-- Power up durations
-- Particle counts
-- Audio volumes
-
----
-
-## 📊 Statistics
-
-The game tracks:
-
-- High score (persistent)
-- Total games played
-- Average score
-- Stored in localStorage
+| Input | Action |
+|-------|--------|
+| Mouse move | Aim ship |
+| Touch drag | Aim ship |
+| Space / Escape | Pause / Resume |
+| Mobile D-pad (bottom-right) | Move ship in 4 directions |
 
 ---
 
-## 🚀 Performance
+## 🌐 Deployment
 
-- **60 FPS** gameplay
-- **< 100ms** input latency
-- **Optimized** collision detection
-- **Efficient** particle system
-- **No memory leaks**
+This project is deployed on **Vercel**.
 
----
+### Deploy Your Own
 
-## 🧪 Tech Stack
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/MuhammadTanveerAbbas/nebula-runner)
 
-- **Next.js 15** - React framework with App Router
-- **TypeScript** - Type safe development
-- **Tailwind CSS** - Utility first styling
-- **Canvas API** - 2D game rendering
-- **Web Audio API** - Sound generation
-- **LocalStorage** - Data persistence
+1. Click the button above
+2. Connect your GitHub account
+3. Deploy no environment variables needed
 
 ---
 
-## 📜 License
+## 🗺 Roadmap
 
-MIT License
+- [x] Physics-based ship movement
+- [x] 4 difficulty tiers with unique obstacles
+- [x] Combo multiplier system
+- [x] Power-ups (Shield, Slow Motion, Invincibility)
+- [x] Procedural Web Audio synthesis
+- [x] Achievement system with localStorage persistence
+- [x] Mobile D-pad with 60fps continuous movement
+- [ ] Global leaderboard
+- [ ] Additional power-up types
+- [ ] Unlockable ship skins
 
 ---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+## 👨‍💻 Built by The MVP Guy
 
 <div align="center">
 
-# 👨‍💻 Muhammad Tanveer Abbas
+**Muhammad Tanveer Abbas**
+SaaS Developer | Building production-ready MVPs in 14–21 days
 
-**SaaS MVP Developer** • **AI Integration Expert** • **Full Stack Developer**
+[![Portfolio](https://img.shields.io/badge/Portfolio-themvpguy.vercel.app-black?style=for-the-badge)](https://themvpguy.vercel.app)
+[![Twitter](https://img.shields.io/badge/Twitter-@themvpguy-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/themvpguy)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/muhammadtanveerabbas)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/MuhammadTanveerAbbas)
 
-⚡ Specialized in Building Production Ready SaaS MVPs for founders in Weeks
-
-**Next.js • TypeScript • Firebase • AI • Tailwind CSS**
-
-💼 **[View Portfolio](https://muhammadtanveerabbas.vercel.app/)**
-
----
-
-⭐ **Star this repo** if you find it inspiring!
-
-Built with ❤️ to showcase professional SaaS MVP development.
+*If this project helped you, please consider giving it a ⭐*
 
 </div>

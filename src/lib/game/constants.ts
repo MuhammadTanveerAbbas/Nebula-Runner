@@ -1,8 +1,13 @@
-// Game Configuration Constants
+/**
+ * All numeric and color constants for Nebula Runner.
+ * Centralizing these avoids magic numbers scattered across game logic.
+ */
+
 export const GAME_CONFIG = {
   PLAYER: {
     WIDTH: 20,
     HEIGHT: 30,
+    /** 60% of sprite size  accounts for engine exhaust sprite padding in hitbox */
     COLLISION_RADIUS_MULTIPLIER: 0.35,
     TILT_SPEED: 0.15,
     MAX_TILT: 0.3,
@@ -13,7 +18,6 @@ export const GAME_CONFIG = {
     MIN_SPAWN_INTERVAL: 100,
     SPAWN_INTERVAL_DECREASE_RATE: 500,
     DEBRIS_CHANCE: 0.6,
-    MTA_CHANCE: 0.15,
     MIN_SIZE: 4,
     MAX_SIZE: 12,
     DEBRIS_SIZE_MULTIPLIER: 0.5,
@@ -46,31 +50,32 @@ export const GAME_CONFIG = {
     SIZE: 18,
     BASE_SPEED: 2.5,
     DURATION: 5000,
+    /** Minimum pixel gap between two power-ups to prevent overlap */
+    MIN_SEPARATION: 80,
   },
   STARS: {
-    COUNT: 100, // Reduced for mobile performance
-    MIN_SIZE: 0.5,
-    MAX_SIZE: 3,
-    MIN_SPEED: 0.2,
-    MAX_SPEED: 0.7,
+    SMALL_COUNT: 80,
+    MEDIUM_COUNT: 40,
+    LARGE_COUNT: 15,
     WARP_SPEED_MAX: 10,
     WARP_SPEED_SCORE_DIVISOR: 500,
+    WARP_SCORE_THRESHOLD: 200,
   },
   PARTICLES: {
-    COLLISION_COUNT: 30, // Reduced for mobile performance
-    COLLECTION_COUNT: 15, // Reduced for mobile performance
-    MAX_LIFETIME: 60, // Reduced for mobile performance
+    COLLISION_COUNT: 30,
+    COLLECTION_COUNT: 10,
+    THRUSTER_COUNT: 4,
+    MAX_LIFETIME: 60,
     MIN_SPEED: 2,
     MAX_SPEED: 6,
-    GLOW_INTENSITY: 15, // Reduced for mobile performance
+    GLOW_INTENSITY: 15,
   },
   SCREEN_SHAKE: {
-    DURATION: 200,
+    DURATION: 400,
     INTENSITY: 8,
   },
   CAMERA: {
     SHAKE_DECAY: 0.9,
-    ZOOM_SPEED: 0.05,
   },
   COMBO: {
     TIMEOUT: 3000,
@@ -88,25 +93,56 @@ export const GAME_CONFIG = {
     LEGEND: 500,
   },
   DIFFICULTY: {
-    EASY_THRESHOLD: 50,
-    MEDIUM_THRESHOLD: 150,
+    MEDIUM_THRESHOLD: 100,
     HARD_THRESHOLD: 300,
+    INSANE_THRESHOLD: 600,
+    MEDIUM_SPEED_MULT: 1.2,
+    HARD_SPEED_MULT: 1.4,
+    INSANE_SPEED_MULT: 1.7,
+    MEDIUM_SPAWN_MULT: 1.3,
+    HARD_SPAWN_MULT: 1.5,
+    INSANE_SPAWN_MULT: 1.8,
+  },
+  LASER: {
+    WARNING_DURATION: 1500,
+    ACTIVE_DURATION: 2000,
+    WIDTH_FRACTION: 0.4,
+    LINE_WIDTH: 4,
+  },
+  SPEED_ZONE: {
+    WIDTH: 60,
+    BOOST_MULTIPLIER: 2,
+    BOOST_DURATION: 3000,
+  },
+  NEAR_MISS: {
+    DISTANCE: 40,
+    SPLIT_CHANCE: 0.25,
   },
 } as const;
 
 export const COLORS = {
-  DEBRIS: 'hsl(0 100% 60%)', // Red - dangerous
-  ASTEROID: 'hsl(30 100% 50%)', // Orange - dangerous
-  BOOSTER: 'hsl(150 100% 60%)', // Green - good
-  PLAYER: 'hsl(var(--foreground))',
-  MTA_TEXT: 'hsl(var(--background))',
-  BLACK_HOLE_INNER: 'hsl(260 100% 20%)', // Purple - dangerous
-  BLACK_HOLE_OUTER: 'hsl(260 100% 5%)',
-  SHIELD: 'hsl(200 100% 60%)', // Blue - protective
-  SLOW_MO: 'hsl(280 100% 60%)', // Purple - helpful
-  INVINCIBLE: 'hsl(45 100% 60%)', // Yellow - helpful
-  PARTICLE_COLLISION: ['hsl(0 100% 60%)', 'hsl(30 100% 60%)', 'hsl(60 100% 60%)'],
-  PARTICLE_COLLECTION: ['hsl(150 100% 60%)', 'hsl(180 100% 60%)', 'hsl(120 100% 60%)'],
+  SHIP_BASE: "#E8F4FD",
+  SHIP_WING_ACCENT: "#4A9EFF",
+  SHIP_COCKPIT: "#1A3A5C",
+  ASTEROID_CENTER: "#8B6914",
+  ASTEROID_EDGE: "#3D2B06",
+  ASTEROID_STROKE: "#C8960C",
+  BLACK_HOLE_ACCRETION_A: "#FF6B00",
+  BLACK_HOLE_ACCRETION_B: "#FFD700",
+  ORB_CENTER: "#FFFFFF",
+  ORB_OUTER: "#00E5FF",
+  ORB_GLOW: "#00E5FF",
+  SHIELD: "#4A9EFF",
+  SLOW_MO: "#A855F7",
+  INVINCIBLE: "#FACC15",
+  PARTICLE_COLLISION: ["#FF4444", "#FF8800", "#FFFF00"] as string[],
+  PARTICLE_COLLECTION: ["#00E5FF", "#FFFFFF", "#80FFFF"] as string[],
+  THRUSTER_HOT: "#FF7300",
+  THRUSTER_COOL: "#FF0000",
+  DIFFICULTY_EASY: "#00FF88",
+  DIFFICULTY_MEDIUM: "#FACC15",
+  DIFFICULTY_HARD: "#FF4444",
+  DIFFICULTY_INSANE: "#FF00FF",
 } as const;
 
 export const AUDIO_CONFIG = {

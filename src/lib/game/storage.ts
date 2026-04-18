@@ -1,18 +1,18 @@
-const STORAGE_KEY = 'nebula_runner_data';
+/**
+ * localStorage persistence layer for scores, achievements, and settings.
+ * All reads are wrapped in try/catch  corrupt data resets to defaults instead of crashing.
+ */
 
-interface GameData {
-  highScore: number;
-  totalGames: number;
-  totalScore: number;
-  achievements: string[];
-  lastPlayed: string;
-  settings: {
-    musicVolume: number;
-    sfxVolume: number;
-    particles: boolean;
-    screenShake: boolean;
-  };
-}
+import type { GameData, GameSettings } from "./types";
+
+const STORAGE_KEY = "nebula_runner_data";
+
+const defaultSettings: GameSettings = {
+  musicVolume: 0.3,
+  sfxVolume: 0.5,
+  particles: true,
+  screenShake: true,
+};
 
 const defaultData: GameData = {
   highScore: 0,
@@ -20,37 +20,40 @@ const defaultData: GameData = {
   totalScore: 0,
   achievements: [],
   lastPlayed: new Date().toISOString(),
-  settings: {
-    musicVolume: 0.3,
-    sfxVolume: 0.5,
-    particles: true,
-    screenShake: true,
-  },
+  settings: defaultSettings,
 };
 
 export const storage = {
   getData(): GameData {
-    if (typeof window === 'undefined') return defaultData;
+    if (typeof window === "undefined") return { ...defaultData };
     try {
-      const data = localStorage.getItem(STORAGE_KEY);
-      return data ? { ...defaultData, ...JSON.parse(data) } : defaultData;
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultData };
+      const parsed = JSON.parse(raw) as Partial<GameData>;
+      return {
+        ...defaultData,
+        ...parsed,
+        settings: { ...defaultSettings, ...(parsed.settings ?? {}) },
+      };
     } catch {
-      return defaultData;
+      return { ...defaultData };
     }
   },
 
   saveData(data: Partial<GameData>) {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     try {
       const current = this.getData();
-      const updated = { ...current, ...data };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch (e) {
-      console.error('Failed to save game data:', e);
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...current, ...data }),
+      );
+    } catch {
+      // Storage quota exceeded or private browsing  silently ignore
     }
   },
 
-  updateHighScore(score: number) {
+  updateHighScore(score: number): boolean {
     const data = this.getData();
     if (score > data.highScore) {
       this.saveData({ highScore: score });
@@ -68,12 +71,10 @@ export const storage = {
     });
   },
 
-  addAchievement(achievement: string) {
+  addAchievement(achievement: string): boolean {
     const data = this.getData();
     if (!data.achievements.includes(achievement)) {
-      this.saveData({
-        achievements: [...data.achievements, achievement],
-      });
+      this.saveData({ achievements: [...data.achievements, achievement] });
       return true;
     }
     return false;
@@ -88,7 +89,11 @@ export const storage = {
   },
 
   clearData() {
-    if (typeof window === 'undefined') return;
-    localStorage.removeItem(STORAGE_KEY);
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Silently ignore
+    }
   },
 };

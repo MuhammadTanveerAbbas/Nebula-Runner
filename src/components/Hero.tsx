@@ -1,9 +1,4 @@
-import type { GameStatus } from "@/app/page";
-
-// Developer Note: This is the hero section for the landing page.
-// It displays the game title, a description, and an icon.
-// It also shows a "Game Over" message if the `isEnded` prop is true.
-// The `font-headline` class uses the "Bungee Shade" font defined in `tailwind.config.ts`.
+import type { GameStatus } from "@/lib/game/gameStatus";
 
 type HeroProps = {
   gameStatus: GameStatus;
@@ -58,40 +53,60 @@ export default function Hero({ gameStatus, score = 0 }: HeroProps) {
           </p>
         </div>
       )}
-      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-headline text-foreground tracking-wider">
-        Nebula Runner
-      </h1>
+      {!isEnded && (
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-xs font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          Endless Space Runner No sign-up required
+        </div>
+      )}
+      <div className="flex items-center gap-3 mt-2">
+        <PixelRocket />
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-headline text-foreground tracking-wider">
+          Nebula Runner
+        </h1>
+      </div>
       <p className="max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
         Navigate through asteroid fields with{" "}
         <span className="text-foreground font-semibold">smooth physics</span>,
-        collect power ups, and master the{" "}
-        <span className="text-foreground font-semibold">combo system</span>.
-        Features shields, slow motion, invincibility, and{" "}
+        collect crystalline orbs, and survive from{" "}
+        <span className="text-foreground font-semibold">EASY → INSANE</span>{" "}
+        difficulty tiers. Features shields, slow motion, invincibility, laser
+        beams, asteroid splits, and{" "}
         <span className="text-foreground font-semibold">
           black hole gravity
         </span>
-        !
+        .
       </p>
       {!isEnded && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-2 text-sm sm:text-sm">
-          <div className="flex flex-col items-center gap-1.5 p-3 bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20 hover:border-blue-500/40 transition-all">
-            <span className="text-2xl">🛡️</span>
-            <span className="text-muted-foreground font-medium">Shield</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5 p-3 bg-gradient-to-br from-purple-500/10 to-purple-600/5 rounded-lg border border-purple-500/20 hover:border-purple-500/40 transition-all">
-            <span className="text-2xl">⏱️</span>
-            <span className="text-muted-foreground font-medium">SlowMo</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5 p-3 bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 rounded-lg border border-yellow-500/20 hover:border-yellow-500/40 transition-all">
-            <span className="text-2xl">⚡</span>
-            <span className="text-muted-foreground font-medium">
-              Invincible
-            </span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5 p-3 bg-gradient-to-br from-orange-500/10 to-orange-600/5 rounded-lg border border-orange-500/20 hover:border-orange-500/40 transition-all">
-            <span className="text-2xl">🔥</span>
-            <span className="text-muted-foreground font-medium">Combo x5</span>
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-2 text-sm">
+          {[
+            { emoji: "🛡️", label: "Shield", color: "blue" },
+            { emoji: "⏱️", label: "SlowMo", color: "purple" },
+            { emoji: "⚡", label: "Invincible", color: "yellow" },
+            { emoji: "🔥", label: "Laser Beams", color: "orange" },
+          ].map(({ emoji, label, color }) => (
+            <div
+              key={label}
+              className={`flex flex-col items-center gap-1.5 p-3 bg-gradient-to-br from-${color}-500/10 to-${color}-600/5 rounded-lg border border-${color}-500/20 hover:border-${color}-500/40 transition-all`}
+            >
+              <span className="text-2xl">{emoji}</span>
+              <span className="text-muted-foreground font-medium">{label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {!isEnded && (
+        <div className="flex flex-wrap justify-center gap-2 mt-1">
+          {["Laser Beams", "Asteroid Splits", "4 Difficulty Tiers"].map(
+            (badge, idx) => (
+              <span
+                key={badge}
+                className={`px-3 py-1 text-xs font-medium bg-white/5 border border-white/15 rounded-full text-muted-foreground ${idx === 2 ? "hidden sm:inline" : ""}`}
+              >
+                {badge}
+              </span>
+            ),
+          )}
         </div>
       )}
     </div>

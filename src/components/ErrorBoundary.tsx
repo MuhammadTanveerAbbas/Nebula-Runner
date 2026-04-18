@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, ReactNode } from 'react';
+import { Component, ReactNode, ErrorInfo } from "react";
 
 interface Props {
   children: ReactNode;
@@ -21,8 +21,8 @@ export class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: any) {
-    console.error('Game Error:', error, errorInfo);
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error("Game Error:", error, errorInfo);
   }
 
   render() {
@@ -30,7 +30,9 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="flex min-h-screen items-center justify-center bg-background p-4">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-foreground mb-4">Game Error</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-4">
+              Game Error
+            </h1>
             <p className="text-muted-foreground mb-6">
               Something went wrong. Please refresh the page.
             </p>
@@ -40,7 +42,7 @@ export class ErrorBoundary extends Component<Props, State> {
             >
               Reload Game
             </button>
-            {process.env.NODE_ENV === 'development' && this.state.error && (
+            {process.env.NODE_ENV === "development" && this.state.error && (
               <pre className="mt-6 text-left text-xs text-red-400 bg-black/50 p-4 rounded overflow-auto max-w-2xl">
                 {this.state.error.toString()}
               </pre>

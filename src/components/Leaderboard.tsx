@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { storage } from '@/lib/game/storage';
-import { Trophy, Target, TrendingUp } from 'lucide-react';
+import { useState } from "react";
+import { storage } from "@/lib/game/storage";
+import { Trophy, Target, TrendingUp } from "lucide-react";
 
 export default function Leaderboard() {
-  const [stats, setStats] = useState({ highScore: 0, totalGames: 0, totalScore: 0 });
+  const [stats] = useState(() => storage.getData());
 
-  useEffect(() => {
-    setStats(storage.getData());
-  }, []);
-
-  const avgScore = stats.totalGames > 0 ? Math.round(stats.totalScore / stats.totalGames) : 0;
+  const avgScore =
+    stats.totalGames > 0 ? Math.round(stats.totalScore / stats.totalGames) : 0;
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-16">
-      <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Your Statistics</h2>
+    <section className="w-full max-w-6xl mx-auto px-4 py-10">
+      <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8">
+        Your Statistics
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 p-8 rounded-xl border border-yellow-500/20 text-center">
           <Trophy className="h-12 w-12 text-yellow-500 mx-auto mb-4" />
