@@ -6,7 +6,6 @@
 
   **A browser-based endless space runner dodge asteroids, collect orbs, and survive the void**
 
-  [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://nebula-runner.vercel.app)
   [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
   [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
   [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org)
@@ -160,21 +159,6 @@ This project is deployed on **Vercel**.
 
 ---
 
-## 🗺 Roadmap
-
-- [x] Physics-based ship movement
-- [x] 4 difficulty tiers with unique obstacles
-- [x] Combo multiplier system
-- [x] Power-ups (Shield, Slow Motion, Invincibility)
-- [x] Procedural Web Audio synthesis
-- [x] Achievement system with localStorage persistence
-- [x] Mobile D-pad with 60fps continuous movement
-- [ ] Global leaderboard
-- [ ] Additional power-up types
-- [ ] Unlockable ship skins
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to:
@@ -193,18 +177,12 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 👨‍💻 Built by The MVP Guy
+## 👨‍💻 Built by Muhammad Tanveer Abbas
 
-<div align="center">
-
-**Muhammad Tanveer Abbas**
-SaaS Developer | Building production-ready MVPs in 14–21 days
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-themvpguy.vercel.app-black?style=for-the-badge)](https://themvpguy.vercel.app)
-[![Twitter](https://img.shields.io/badge/Twitter-@themvpguy-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/themvpguy)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/muhammadtanveerabbas)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/MuhammadTanveerAbbas)
+[![Twitter](https://img.shields.io/badge/Twitter-@Tanveer-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/m_tanveerabbas)
 
-*If this project helped you, please consider giving it a ⭐*
+If this project helped you, please consider giving it a ⭐
 
 </div>
